@@ -22,7 +22,7 @@ try {
   const packed = JSON.parse(run(npm, ['pack', '--json', '--ignore-scripts', '--force=false', '--pack-destination', scratch], packageDir))[0];
   const paths = packed.files.map(file => file.path).sort();
   // Deliberately closed module set: stale compiled fixture/credential modules must fail.
-  const modules = ['binding', 'errors', 'filesystem', 'headless', 'helper-client', 'index', 'output', 'sdk-transport', 'shell', 'types'];
+  const modules = ['binding', 'errors', 'filesystem', 'headless', 'helper-client', 'index', 'output', 'safe-llm-adapter', 'sdk-transport', 'shell', 'types'];
   const expected = ['package.json', 'README.md', 'LICENSE', 'remote/fs_helper.py',
     ...modules.flatMap(name => [`dist/${name}.js`, `dist/${name}.d.ts`])].sort();
   const unexpected = paths.filter(path => !expected.includes(path));
